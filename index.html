@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>TCG Noord</title><meta name="description" content="One Piece-events bij winkels in het noorden en TCG-releases."><meta name="theme-color" content="#0e1024">
+<!DOCTYPE html><html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>TCG Noord</title><meta name="description" content="One Piece-events bij winkels in het noorden en TCG-releases."><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23ffc14d'/%3E%3Cpath d='M9 9h14v4h-5v11h-4V13H9z' fill='%230e1024'/%3E%3C/svg%3E"><meta name="theme-color" content="#0e1024">
 <style>
 :root{--bg:#0e1024;--k:#181b38;--l:#2a2e57;--t:#f3f2fb;--z:#a9acd0;--a:#ffc14d}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--t);font:16px/1.45 system-ui,-apple-system,Roboto,sans-serif;-webkit-tap-highlight-color:transparent}
@@ -32,7 +32,7 @@ function teken(){document.querySelectorAll('.c').forEach(function(b){b.setAttrib
 var nu=new Date();nu.setHours(0,0,0,0);var h='';$('l').textContent='';
 EV.filter(function(e){return aan.indexOf(e.k)>-1&&new Date(e.d+'T00:00')>=nu}).sort(function(a,b){return(a.d+(a.t||''))<(b.d+(b.t||''))?-1:1}).forEach(function(e){var d=new Date(e.d+'T12:00'),m=M[d.getMonth()]+' '+d.getFullYear();
 if(m!==h){h=m;$('l').append(el('h2','',m[0].toUpperCase()+m.slice(1)))}
-var a=el('div','e'),x=el('div','d'),y=el('div'),s=el('small'),w=el('span','',C[e.k][0]);a.style.setProperty('--c',C[e.k][1]);x.append(D[d.getDay()],el('b','',d.getDate()));s.append(w,e.t?' · '+e.t:C[e.k][3]==='r'?' · release':'');y.append(el('strong','',e.n),s);a.append(x,y);$('l').append(a)});
+var a=el('div','e'),x=el('div','d'),y=el('div'),s=el('small'),w=el('span','',C[e.k][0]);a.style.setProperty('--c',C[e.k][1]);/dag nog onbekend/.test(e.n)?x.append('dag',el('b','','?')):x.append(D[d.getDay()],el('b','',d.getDate()));s.append(w,e.t?' · '+e.t:'');y.append(el('strong','',e.n.replace(' (dag nog onbekend)','')),s);a.append(x,y);$('l').append(a)});
 if(!h)$('l').append(el('p','in',aan.length?'Geen komende events.':'Kies hierboven wat je wilt zien.'));
 $('go').disabled=!aan.length;$('go').textContent=aan.length?'Zet in mijn agenda':'Kies eerst iets'}
 function vel(){var s=$('s');s.textContent='';s.append(el('h2','',soort==='android'?'Eén keer via een computer':'Zet in je agenda'));
