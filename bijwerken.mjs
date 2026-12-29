@@ -19,7 +19,7 @@ for (const [k, id] of cals) {
     let d = `${s[1]}-${s[2]}-${s[3]}`, u = s[4] ? `${s[4]}:${s[5]}` : '';
     if (s[7]) { const p = ams(new Date(Date.UTC(+s[1], s[2] - 1, +s[3], +s[4], +s[5]))); d = `${p.year}-${p.month}-${p.day}`; u = `${p.hour}:${p.minute}`; }
     if (d < vandaag) continue;
-    const naam = t[1].trim().replace(/\\n/gi, ' ').replace(/\\([,;\\])/g, '$1').replace(/^[^:]{2,20}: /, '');
+    const naam = t[1].trim().replace(/\\n/gi, ' ').replace(/\\([,;\\])/g, '$1').replace(/^(?:(?:Pre-r|R)elease: (?:One Piece|DBZ Masters|DBZ Fusion World|Naruto) – |[^:]{2,20}: )/, '');
     uit.push({ k, d, t: u, n: naam[0].toUpperCase() + naam.slice(1) });
   }
 }

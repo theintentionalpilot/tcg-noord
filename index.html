@@ -14,7 +14,7 @@ ol{margin:0 0 4px;padding:0;list-style:none;counter-reset:n}ol li{counter-increm
 .lk{margin-top:36px;padding-top:22px;border-top:1px solid var(--l)}.lk h2{margin:0;font-size:22px}.lk p{color:var(--z);margin:2px 0 0}#l h2{font-size:17px;color:var(--z);margin:24px 0 2px}
 h2{font-size:20px;margin:34px 0 4px}.e{display:grid;grid-template-columns:52px 1fr;gap:14px;padding:13px 0;border-bottom:1px solid var(--l);width:100%;color:inherit;text-decoration:none}
 .d{text-align:center;color:var(--z);font-size:13px;line-height:1.2}.d b{display:block;font-size:24px;color:var(--t);font-variant-numeric:tabular-nums}
-.e strong{display:block;font-weight:600}.e small{font-size:14px;color:var(--z)}.e small span{color:var(--c)}
+.e strong{display:block;font-weight:600}.e small{font-size:14px;color:var(--z)}.e strong span{color:var(--c)}
 .bar{position:fixed;inset:auto 0 0;padding:14px 18px calc(14px + env(safe-area-inset-bottom));background:linear-gradient(#0e102400,#0e1024 35%)}
 .p{display:block;width:100%;max-width:604px;margin:0 auto;min-height:54px;border:0;border-radius:27px;background:var(--a);color:#201500;font-weight:700;font-size:17px}.p:disabled{background:#23264a;color:var(--z);cursor:not-allowed;font-weight:600}
 dialog{border:0;padding:24px 20px calc(24px + env(safe-area-inset-bottom));margin:auto auto 0;width:100%;max-width:640px;max-height:88vh;border-radius:22px 22px 0 0;background:var(--k);color:var(--t)}dialog::backdrop{background:#000a}
@@ -36,6 +36,7 @@ try{var o=JSON.parse(localStorage.tcgKeuze);if(o)aan=o.filter(function(k){return
 function el(t,c,x){var n=document.createElement(t);if(c)n.className=c;if(x!=null)n.textContent=x;return n}
 ks.forEach(function(k){var b=el('button','c');b.style.setProperty('--c',C[k][1]);var nm=el('span','',C[k][0]);if(C[k][3]==='w')nm.append(el('small','',k==='lwd'?'Leeuwarden':'Groningen'));b.append(el('i'),nm);b.onclick=function(){var i=aan.indexOf(k);i<0?aan.push(k):aan.splice(i,1);bewaar()};b.dataset.k=k;$(C[k][3]).append(b)});
 var M=['januari','februari','maart','april','mei','juni','juli','augustus','september','oktober','november','december'],D=['zo','ma','di','wo','do','vr','za'];
+function kop(e){if(C[e.k][3]==='w')return C[e.k][0]+': ';if(/^(aanmelden|demo-events|super pre-release|kampioenschap)/i.test(e.n))return C[e.k][0]+': ';return(/\(pre-release\)/.test(e.n)?'Pre-release: ':'Release: ')+C[e.k][0]+' – '}
 function bewaar(){try{localStorage.tcgKeuze=JSON.stringify(aan)}catch(e){}teken()}
 $('al').onclick=function(){aan=aan.length===ks.length?[]:ks.slice();bewaar()};
 function teken(){var alles=!aan.length;$('al').textContent=aan.length===ks.length?'Alles uit':'Alles aan';document.querySelectorAll('.c').forEach(function(b){b.setAttribute('aria-pressed',aan.indexOf(b.dataset.k)>-1)});
@@ -43,7 +44,7 @@ var nu=new Date();nu.setHours(0,0,0,0);var h='';$('l').textContent='';
 var ls=EV.filter(function(e){return(alles||aan.indexOf(e.k)>-1)&&new Date(e.d+'T00:00')>=nu}).sort(function(a,b){return(a.d+(a.t||''))<(b.d+(b.t||''))?-1:1});$('lt').textContent=alles?'Alle komende events':'Jouw events';$('lp').textContent=alles?'Je hebt nog niets gekozen. Dit is alles wat eraan komt.':ls.length+(ls.length===1?' event':' events')+' bij je keuze.';
 ls.forEach(function(e){var d=new Date(e.d+'T12:00'),m=M[d.getMonth()]+' '+d.getFullYear();
 if(m!==h){h=m;$('l').append(el('h2','',m[0].toUpperCase()+m.slice(1)))}
-var a=el('div','e'),x=el('div','d'),y=el('div'),s=el('small'),w=el('span','',C[e.k][0]);a.style.setProperty('--c',C[e.k][1]);/dag nog onbekend/.test(e.n)?x.append('dag',el('b','','?')):x.append(D[d.getDay()],el('b','',d.getDate()));s.append(w,e.t?' · '+e.t:'');y.append(el('strong','',e.n.replace(' (dag nog onbekend)','')),s);a.append(x,y);$('l').append(a)});
+var a=el('div','e'),x=el('div','d'),y=el('div'),s=el('small'),st=el('strong');a.style.setProperty('--c',C[e.k][1]);/dag nog onbekend/.test(e.n)?x.append('dag',el('b','','?')):x.append(D[d.getDay()],el('b','',d.getDate()));st.append(el('span','',kop(e)),e.n.replace(/ \((dag nog onbekend|pre-release)\)/,''));y.append(st);if(e.t){s.textContent=e.t+' · '+(e.k==='lwd'?'Leeuwarden':'Groningen');y.append(s)};a.append(x,y);$('l').append(a)});
 if(!h)$('l').append(el('p','in','Geen komende events.'));
 $('go').disabled=!aan.length;$('go').textContent=aan.length?'Zet in mijn agenda ('+aan.length+')':'Kies eerst wat je wilt volgen'}
 function vel(){var s=$('s');s.textContent='';s.append(el('h2','',soort==='android'?'Eén keer via een computer':'Zet in je agenda'));
