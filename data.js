@@ -21,7 +21,7 @@ var EV=[
 {"k":"masters","d":"2027-02-19","t":"","n":"B33 Ultra-Bout Set 6 (onbevestigd)"},
 {"k":"naruto","d":"2027-02-19","t":"","n":"Demo-events in winkels, ronde 2 (t/m 5 maart)"},
 {"k":"lwd","d":"2027-02-20","t":"09:30","n":"Locals"},
-{"k":"op","d":"2027-02-26","t":"","n":"OP-19 Come In, World"},
+{"k":"op","d":"2027-02-26","t":"","n":"OP-19 Come In, World (pre-release)"},
 {"k":"lwd","d":"2027-02-27","t":"09:30","n":"Locals – One Piece OP19 release event"},
 {"k":"draak","d":"2027-02-27","t":"11:00","n":"One Piece-event (naam nog niet bekend)"},
 {"k":"draak","d":"2027-02-28","t":"11:00","n":"One Piece-event (naam nog niet bekend)"},
