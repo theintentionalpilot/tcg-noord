@@ -1,0 +1,44 @@
+<!DOCTYPE html><html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>TCG Noord</title><meta name="description" content="One Piece-events bij winkels in het noorden en TCG-releases."><meta name="theme-color" content="#0e1024">
+<style>
+:root{--bg:#0e1024;--k:#181b38;--l:#2a2e57;--t:#f3f2fb;--z:#a9acd0;--a:#ffc14d}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--t);font:16px/1.45 system-ui,-apple-system,Roboto,sans-serif;-webkit-tap-highlight-color:transparent}
+main{max-width:640px;margin:0 auto;padding:28px 18px 130px}h1{font-size:34px;line-height:1.1;letter-spacing:-.02em;margin:0}
+.in{color:var(--z);margin:6px 0 20px}.gr{color:var(--z);font-size:14px;margin:14px 0 8px}.f{display:flex;flex-wrap:wrap;gap:8px}
+button,a.b{font:inherit;color:inherit;cursor:pointer;text-decoration:none}
+.c{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:22px;border:1px solid var(--l);background:none;color:var(--z)}
+.c i{width:10px;height:10px;border-radius:50%;border:2px solid var(--c)}.c[aria-pressed=true]{background:var(--k);border-color:var(--c);color:var(--t)}.c[aria-pressed=true] i{background:var(--c)}
+h2{font-size:20px;margin:34px 0 4px}.e{display:grid;grid-template-columns:52px 1fr;gap:14px;padding:13px 0;border-bottom:1px solid var(--l);width:100%;color:inherit;text-decoration:none}
+.d{text-align:center;color:var(--z);font-size:13px;line-height:1.2}.d b{display:block;font-size:24px;color:var(--t);font-variant-numeric:tabular-nums}
+.e strong{display:block;font-weight:600}.e small{font-size:14px;color:var(--z)}.e small span{color:var(--c)}
+.bar{position:fixed;inset:auto 0 0;padding:14px 18px calc(14px + env(safe-area-inset-bottom));background:linear-gradient(#0e102400,#0e1024 35%)}
+.p{display:block;width:100%;max-width:604px;margin:0 auto;min-height:54px;border:0;border-radius:27px;background:var(--a);color:#201500;font-weight:700;font-size:17px}.p:disabled{background:var(--l);color:var(--z)}
+dialog{border:0;padding:24px 20px calc(24px + env(safe-area-inset-bottom));margin:auto auto 0;width:100%;max-width:640px;max-height:88vh;border-radius:22px 22px 0 0;background:var(--k);color:var(--t)}dialog::backdrop{background:#000a}
+dialog h2{margin:0 0 6px}dialog p{color:var(--z);margin:0 0 14px}.r{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:9px 0;border-top:1px solid var(--l)}
+.b{background:var(--a);color:#201500!important;font-weight:700;padding:11px 18px;border-radius:22px;border:0}.x{background:none;border:0;min-height:48px;width:100%;color:var(--z);margin-top:10px}
+.t{display:flex;gap:8px;margin:0 0 14px}.t button{flex:1;min-height:44px;border-radius:22px;border:1px solid var(--l);background:none}.t [aria-pressed=true]{border-color:var(--a);color:var(--a)}
+.v{color:var(--z);font-size:14px;margin-top:28px}:focus-visible{outline:3px solid var(--a);outline-offset:2px}[hidden]{display:none!important}
+</style></head><body><main><h1>TCG Noord</h1><p class="in">One Piece bij winkels in het noorden, plus releases.</p>
+<div class="gr">Winkels</div><div class="f" id="w"></div><div class="gr">Releases</div><div class="f" id="r"></div><div id="l"></div>
+<p class="v">Wordt automatisch bijgewerkt met hulp van AI. Check voor je gaat altijd even bij de winkel. Fanproject, niet van Bandai of de winkels.</p></main>
+<div class="bar"><button class="p" id="go"></button></div><dialog id="s"></dialog>
+<script src="data.js"></script><script>
+var G='@group.calendar.google.com',C={draak:['Purperen Draak','#b48cff','bcf571a0b993559331db324f9b09a23378bfcc7e00da1d749b573ae4ccbea229','w'],paradise:['Paradise Cards','#4fd1a5','86b88f743034cf224f8e196b9dab1c36a5785208978cb5b78db98b9afbadab28','w'],world:['TCG World','#5db4ff','51c7efa861b4abebb3d876d90c6e7e05c1a892acffb3b363f353a0e2931228b9','w'],lwd:['TCG-LWD','#ff8f6b','235ee08fb5c17ad853004d41c680e79b1dc5b67034e124ced732410a30c48120','w'],op:['One Piece','#ff6b7d','4ba56f16bb9a432431cc6c13c500138f7c290f788b2861adb772afcdc18ae7fa','r'],masters:['DBZ Masters','#7f9bff','d5124f0c864fb849a72dcdae316c28b80a2b7423e3749905da2d669ddda7f20f','r'],fusion:['DBZ Fusion World','#ff9f43','420f49624729d014a8f11ee1aa6a2eb243a52a33f4360ae0d8d339bb18338d21','r'],naruto:['Naruto','#ffd84d','9dda171f7b2e2fc36887b5bfd272916e773ad7345819e6aa9bd6f4922b7b91bd','r']};
+var $=function(i){return document.getElementById(i)},ks=Object.keys(C),aan=ks.slice(),UA=navigator.userAgent,soort=/iPhone|iPad/.test(UA)?'ios':/Android/.test(UA)?'android':'pc';
+try{var o=JSON.parse(localStorage.tcg);if(o.length)aan=o.filter(function(k){return C[k]})}catch(e){}
+function el(t,c,x){var n=document.createElement(t);if(c)n.className=c;if(x!=null)n.textContent=x;return n}
+ks.forEach(function(k){var b=el('button','c');b.style.setProperty('--c',C[k][1]);b.append(el('i'),C[k][0]);b.onclick=function(){var i=aan.indexOf(k);i<0?aan.push(k):aan.splice(i,1);try{localStorage.tcg=JSON.stringify(aan)}catch(e){}teken()};b.dataset.k=k;$(C[k][3]).append(b)});
+var M=['januari','februari','maart','april','mei','juni','juli','augustus','september','oktober','november','december'],D=['zo','ma','di','wo','do','vr','za'];
+function teken(){document.querySelectorAll('.c').forEach(function(b){b.setAttribute('aria-pressed',aan.indexOf(b.dataset.k)>-1)});
+var nu=new Date();nu.setHours(0,0,0,0);var h='';$('l').textContent='';
+EV.filter(function(e){return aan.indexOf(e.k)>-1&&new Date(e.d+'T00:00')>=nu}).sort(function(a,b){return(a.d+(a.t||''))<(b.d+(b.t||''))?-1:1}).forEach(function(e){var d=new Date(e.d+'T12:00'),m=M[d.getMonth()]+' '+d.getFullYear();
+if(m!==h){h=m;$('l').append(el('h2','',m[0].toUpperCase()+m.slice(1)))}
+var a=el('div','e'),x=el('div','d'),y=el('div'),s=el('small'),w=el('span','',C[e.k][0]);a.style.setProperty('--c',C[e.k][1]);x.append(D[d.getDay()],el('b','',d.getDate()));s.append(w,e.t?' · '+e.t:C[e.k][3]==='r'?' · release':'');y.append(el('strong','',e.n),s);a.append(x,y);$('l').append(a)});
+if(!h)$('l').append(el('p','in',aan.length?'Geen komende events.':'Kies hierboven wat je wilt zien.'));
+$('go').disabled=!aan.length;$('go').textContent=aan.length?'Zet in mijn agenda':'Kies eerst iets'}
+function vel(){var s=$('s');s.textContent='';s.append(el('h2','',soort==='android'?'Eén keer via een computer':'Zet in je agenda'));
+if(soort==='android'){s.append(el('p','','Google laat dit op een Android-telefoon niet toe. Stuur de link naar jezelf en open hem op je computer. Daarna staat alles ook op je telefoon.'));var b=el('button','p','Stuur link naar mezelf');b.onclick=function(){if(navigator.share)navigator.share({title:'TCG Noord',url:location.href}).catch(function(){});else navigator.clipboard.writeText(location.href).then(function(){b.textContent='Link gekopieerd'})};s.append(b)}
+else{s.append(el('p','','Nieuwe en gewijzigde events komen daarna vanzelf.'));if(soort!=='ios'){var t=el('div','t');[['pc','Google Agenda'],['mac','Apple Agenda']].forEach(function(q){var n=el('button','',q[1]);n.setAttribute('aria-pressed',soort===q[0]);n.onclick=function(){soort=q[0];vel()};t.append(n)});s.append(t)}
+ks.filter(function(k){return aan.indexOf(k)>-1}).forEach(function(k){var r=el('div','r'),a=el('a','b','Toevoegen'),id=C[k][2]+G;a.setAttribute('aria-label',C[k][0]+' toevoegen');if(soort==='pc'){a.href='https://calendar.google.com/calendar/r?cid='+btoa(id).replace(/=+$/,'');a.target='_blank';a.rel='noopener'}else a.href='webcal://calendar.google.com/calendar/ical/'+encodeURIComponent(id)+'/public/basic.ics';r.append(el('span','',C[k][0]+(C[k][3]==='r'?' releases':'')),a);s.append(r)})}
+var x=el('button','x','Sluiten');x.onclick=function(){s.close()};s.append(x);if(!s.open)s.showModal()}
+$('go').onclick=vel;$('s').onclick=function(e){if(e.target===$('s'))$('s').close()};teken();
+</script></body></html>
