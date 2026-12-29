@@ -1,3 +1,4 @@
+# Ververst alleen data.js. GitHub Pages publiceert daarna zelf vanaf de main-branch.
 name: Pagina bijwerken
 on:
   push:
@@ -7,16 +8,11 @@ on:
   workflow_dispatch:
 permissions:
   contents: write
-  pages: write
-  id-token: write
 concurrency:
   group: pagina
 jobs:
   pagina:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.zet.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -30,7 +26,3 @@ jobs:
             git commit -m "Events bijgewerkt" data.js
             git push
           fi
-      - run: mkdir _site && cp index.html data.js _site/
-      - uses: actions/upload-pages-artifact@v3
-      - id: zet
-        uses: actions/deploy-pages@v4
