@@ -1,5 +1,4 @@
 var EV=[
-{"k":"fusion","d":"2027-01-01","t":"","n":"3rd Anniversary Set (dag nog onbekend)"},
 {"k":"paradise","d":"2027-01-03","t":"11:00","n":"One Piece Pirates Party Vol. 1"},
 {"k":"paradise","d":"2027-01-03","t":"11:00","n":"One Piece Store Tournament OP18"},
 {"k":"naruto","d":"2027-01-08","t":"","n":"Aanmelden demo-events opent"},
